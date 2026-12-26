@@ -1,0 +1,124 @@
+{% extends 'navigation.html' %}
+{% load static %}
+{% block body %}
+
+<style>
+  .page-wrap{ padding: 1.25rem 0 2rem; }
+  .ef-card{
+    background:#fff; border:1px solid #e9f0ea; border-radius: 1rem;
+    box-shadow: 0 12px 30px rgba(0,0,0,.08); overflow:hidden;
+    max-width: 980px; margin-inline:auto;
+  }
+  .ef-card .head{
+    background: linear-gradient(90deg, var(--ef-primary, #2E7D32), #256528);
+    color:#fff; padding:.95rem 1.2rem; display:flex; align-items:center; gap:.6rem;
+  }
+  .ef-card .body{ padding: 1.25rem; }
+  .preview{
+    width: 150px; height: 150px; object-fit: cover; border-radius: 12px;
+    border: 3px solid #fff; box-shadow: 0 8px 20px rgba(0,0,0,.1);
+  }
+  .hint{ font-size:.9rem; color:#5b6; }
+</style>
+
+<div class="container page-wrap">
+  <div class="ef-card">
+    <div class="head">
+      <i class="fa-solid fa-box-open"></i>
+      <h2 class="m-0 fs-4">Add Product</h2>
+    </div>
+
+    <div class="body">
+      <form method="post" action="" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="prodName" class="form-label">Product Name</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="fa-solid fa-tag"></i></span>
+              <input type="text" id="prodName" class="form-control" name="pname" placeholder="Enter product name" required>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <label for="prodImage" class="form-label">Product Image</label>
+            <input type="file" id="prodImage" class="form-control" name="img" accept="image/*" required>
+            <div class="hint mt-1"><i class="fa-regular fa-lightbulb me-1"></i>Use a clear, square image for best results.</div>
+          </div>
+
+          <div class="col-12 d-flex gap-3 align-items-center">
+            <img id="preview" class="preview d-none" alt="Preview">
+          </div>
+
+          <div class="col-md-6">
+            <label for="category" class="form-label">Category</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="fa-solid fa-layer-group"></i></span>
+              <select id="category" class="form-select" name="cat" required>
+                <option value="" selected disabled>— Select Category —</option>
+                {% for i in cat %}
+                  <option value="{{ i.name }}">{{ i.name }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <label for="price" class="form-label">Product Price</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="fa-solid fa-indian-rupee-sign"></i></span>
+              <input type="number" id="price" class="form-control" name="price" placeholder="Enter price" step="0.01" min="0" required>
+            </div>
+          </div>
+
+          <div class="col-12">
+            <label for="desc" class="form-label">Description</label>
+            <textarea id="desc" class="form-control" name="desc" rows="4" placeholder="Write a short description..." required></textarea>
+          </div>
+        </div>
+
+        <div class="d-grid mt-3">
+          <button type="submit" class="btn btn-primary"
+                  style="background: var(--ef-primary, #2E7D32); border:none;">
+            <i class="fa-solid fa-plus me-1"></i> Submit
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+{# Success toast (uses your 'error' flag) #}
+{% if error %}
+<script>
+  document.addEventListener('DOMContentLoaded', function(){
+    Swal.fire({
+      icon: 'success',
+      title: '1 product added successfully',
+      timer: 1600,
+      timerProgressBar: true,
+      showConfirmButton: false,
+      toast: true,
+      position: 'top-end'
+    });
+  });
+</script>
+{% endif %}
+
+<script>
+  // Live image preview
+  const input = document.getElementById('prodImage');
+  const preview = document.getElementById('preview');
+  if (input && preview){
+    input.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) { preview.classList.add('d-none'); return; }
+      const url = URL.createObjectURL(file);
+      preview.src = url;
+      preview.classList.remove('d-none');
+    });
+  }
+</script>
+
+{% endblock %}

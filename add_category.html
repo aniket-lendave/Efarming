@@ -1,0 +1,75 @@
+{% extends 'navigation.html' %}
+{% load static %}
+{% block body %}
+
+<style>
+  .page-wrap{ padding: 1.25rem 0 2rem; }
+  .ef-card{
+    background:#fff; border:1px solid #e9f0ea; border-radius: 1rem;
+    box-shadow: 0 12px 30px rgba(0,0,0,.08); overflow:hidden;
+    max-width: 720px; margin-inline:auto;
+  }
+  .ef-card .head{
+    background: linear-gradient(90deg, var(--ef-primary, #2E7D32), #256528);
+    color:#fff; padding:.95rem 1.2rem; display:flex; align-items:center; gap:.6rem;
+  }
+  .ef-card .body{ padding: 1.25rem; }
+</style>
+
+<div class="container page-wrap">
+  <div class="ef-card">
+    <div class="head">
+      <i class="fa-solid fa-tags"></i>
+      <h2 class="m-0 fs-4">Add Category</h2>
+    </div>
+
+    <div class="body">
+      <form method="post" action="">
+        {% csrf_token %}
+
+        <div class="mb-3">
+          <label for="categoryName" class="form-label">Category Name</label>
+          <div class="input-group">
+            <span class="input-group-text">
+              <i class="fa-solid fa-tag"></i>
+            </span>
+            <input
+              type="text"
+              id="categoryName"
+              name="cat"
+              class="form-control"
+              placeholder="Enter category"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="d-grid">
+          <button type="submit" class="btn btn-primary"
+                  style="background: var(--ef-primary, #2E7D32); border:none;">
+            <i class="fa-solid fa-plus me-1"></i> Submit
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+{# SweetAlert success (uses your 'error' flag) #}
+{% if error %}
+<script>
+  document.addEventListener('DOMContentLoaded', function(){
+    Swal.fire({
+      icon: 'success',
+      title: 'One new category added successfully',
+      timer: 1600,
+      timerProgressBar: true,
+      showConfirmButton: false,
+      toast: true,
+      position: 'top-end'
+    });
+  });
+</script>
+{% endif %}
+
+{% endblock %}

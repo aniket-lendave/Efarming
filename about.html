@@ -1,0 +1,180 @@
+{% extends 'navigation.html' %}
+{% load static %}
+{% block body %}
+
+<style>
+  :root{
+    --ef-primary:#2E7D32; --ef-primary-2:#256528;
+    --ef-accent:#F59E0B; --ef-bg:#F3FBF5; --ef-border:#E3EFE5;
+  }
+  body{ background:var(--ef-bg); }
+  .about-wrap{ max-width:1200px; margin: 1.5rem auto 2.5rem; padding: 0 1rem; }
+
+  /* Hero */
+  .hero{
+    background: linear-gradient(90deg,var(--ef-primary),var(--ef-primary-2));
+    color:#fff; border-radius: 1rem; overflow:hidden;
+    box-shadow:0 14px 34px rgba(0,0,0,.12);
+  }
+  .hero img{ width:100%; height:100%; object-fit:cover; }
+  .hero .content{ padding:1.4rem; }
+  .tag{ background: rgba(255,255,255,.15); color:#fff; padding:.25rem .55rem; border-radius:.5rem; font-weight:700; }
+
+  /* Section card */
+  .card-soft{
+    background:#fff; border:1px solid var(--ef-border); border-radius:1rem;
+    box-shadow:0 10px 28px rgba(0,0,0,.06);
+  }
+
+  /* Feature icons */
+  .icon-pill{
+    width:42px; height:42px; display:flex; align-items:center; justify-content:center;
+    border-radius:10px; background: rgba(46,125,50,.12); color:#1f6f26;
+  }
+
+  /* Steps */
+  .step{ display:flex; gap:.8rem; }
+  .step .num{
+    width:34px; height:34px; border-radius:50%; background: var(--ef-primary); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-weight:800;
+  }
+
+  /* Tech chips */
+  .chip{
+    border:1px dashed var(--ef-border); padding:.45rem .65rem; border-radius:.6rem;
+    background:#fff;
+  }
+  .chip i{ opacity:.8; margin-right:.4rem; }
+
+  .accent{ color:var(--ef-accent); }
+</style>
+
+<div class="about-wrap">
+  <!-- HERO -->
+  <div class="hero mb-4">
+    <div class="row g-0 align-items-stretch">
+      <div class="col-12 col-lg-6">
+        <img src="{% static 'images/natural farming hero desktop.jpg' %}" alt="E-Farming Portal">
+      </div>
+      <div class="col-12 col-lg-6 d-flex align-items-center">
+        <div class="content">
+          <span class="tag"><i class="fa-solid fa-seedling me-1"></i> E-Farming Portal</span>
+          <h2 class="mt-2 mb-2">Connecting Farmers & Buyers for a smarter agri-market</h2>
+          <p class="mb-3">E-Farming Portal is a simple, secure marketplace where <strong>farmers (sellers)</strong> list products and <strong>buyers</strong> discover, compare, and order directly. From pulses to wheat and fresh produce—manage carts, bookings, feedback, and order status in one place.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="badge bg-light text-dark me-2"><i class="fa-regular fa-circle-check me-1 accent"></i>Real users & roles</span>
+            <span class="badge bg-light text-dark me-2"><i class="fa-regular fa-circle-check me-1 accent"></i>Secure auth</span>
+            <span class="badge bg-light text-dark"><i class="fa-regular fa-circle-check me-1 accent"></i>Order tracking</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHAT WE DO -->
+  <div class="card-soft p-3 p-md-4 mb-4">
+    <h3 class="mb-3" style="color:var(--ef-primary);">What we do</h3>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3">
+        <div class="d-flex align-items-start gap-3">
+          <div class="icon-pill"><i class="fa-solid fa-store"></i></div>
+          <div>
+            <h6 class="mb-1">Farmer storefronts</h6>
+            <p class="mb-0 text-muted">Sellers add products with images, price, and category. Admin can review & manage.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="d-flex align-items-start gap-3">
+          <div class="icon-pill"><i class="fa-solid fa-magnifying-glass"></i></div>
+          <div>
+            <h6 class="mb-1">Smart discovery</h6>
+            <p class="mb-0 text-muted">Search, filter by category, and view recommendations based on purchases.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="d-flex align-items-start gap-3">
+          <div class="icon-pill"><i class="fa-solid fa-cart-shopping"></i></div>
+          <div>
+            <h6 class="mb-1">Cart & booking</h6>
+            <p class="mb-0 text-muted">Add to cart, place bookings, view booking details, and monitor status updates.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="d-flex align-items-start gap-3">
+          <div class="icon-pill"><i class="fa-regular fa-comments"></i></div>
+          <div>
+            <h6 class="mb-1">Feedback & support</h6>
+            <p class="mb-0 text-muted">Share feedback with the admin; we keep improving UX and reliability.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="row g-4 mb-4">
+    <div class="col-lg-6">
+      <div class="card-soft p-3 p-md-4 h-100">
+        <h3 class="mb-3" style="color:var(--ef-primary);">How it works (Buyer)</h3>
+        <div class="d-flex flex-column gap-3">
+          <div class="step"><div class="num">1</div><p class="mb-0"><strong>Browse & search</strong> products, filter by category, and read details.</p></div>
+          <div class="step"><div class="num">2</div><p class="mb-0"><strong>Add to cart</strong> and proceed to booking with your profile info.</p></div>
+          <div class="step"><div class="num">3</div><p class="mb-0"><strong>Confirm booking</strong>, choose payment (including COD), and track status.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card-soft p-3 p-md-4 h-100">
+        <h3 class="mb-3" style="color:var(--ef-primary);">How it works (Farmer)</h3>
+        <div class="d-flex flex-column gap-3">
+          <div class="step"><div class="num">1</div><p class="mb-0"><strong>Register as Seller (Farmer)</strong> and complete your profile.</p></div>
+          <div class="step"><div class="num">2</div><p class="mb-0"><strong>Add products</strong> with category, price, image, and description.</p></div>
+          <div class="step"><div class="num">3</div><p class="mb-0"><strong>Manage orders</strong> and update booking <em>status</em> for customers.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TECHNOLOGIES -->
+  <div class="card-soft p-3 p-md-4">
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+      <h3 class="m-0" style="color:var(--ef-primary);">Technologies Used</h3>
+      <span class="badge bg-light text-dark"><i class="fa-regular fa-clock me-1 accent"></i>Actively maintained</span>
+    </div>
+    <div class="row g-3">
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="chip"><i class="fa-brands fa-python"></i> Python 3.x</div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="chip"><i class="fa-solid fa-leaf"></i> Django (MVT)</div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="chip"><i class="fa-brands fa-bootstrap"></i> Bootstrap 5</div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="chip"><i class="fa-solid fa-icons"></i> Font Awesome 6</div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="chip"><i class="fa-solid fa-table-columns"></i> DataTables (listing)</div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="chip"><i class="fa-regular fa-bell"></i> SweetAlert2 (alerts)</div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="chip"><i class="fa-solid fa-database"></i> SQLite / MySQL</div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="chip"><i class="fa-solid fa-lock"></i> Django Auth</div>
+      </div>
+    </div>
+    <hr class="my-3">
+    <p class="mb-0 text-muted">
+      The UI uses our <span class="accent">green</span> primary and <span class="accent">orange</span> accent palette for a consistent, accessible experience across pages (navigation, cards, forms, tables, and toasts).
+    </p>
+  </div>
+</div>
+
+{% endblock %}

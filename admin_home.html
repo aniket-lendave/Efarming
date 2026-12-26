@@ -1,0 +1,198 @@
+{% extends 'navigation.html' %}
+{% load static %}
+{% block body %}
+
+<style>
+  :root{
+    --ef-primary:#2E7D32; --ef-primary-2:#256528;
+    --ef-accent:#F59E0B; --ef-bg:#F3FBF5; --ef-border:#E3EFE5;
+  }
+  body{ background:var(--ef-bg); }
+  .page-wrap{ max-width:1200px; margin:1.25rem auto 2rem; padding:0 1rem; }
+
+  /* KPI cards */
+  .kpi-card{
+    background:#fff; border:1px solid var(--ef-border); border-radius:1rem;
+    box-shadow:0 12px 28px rgba(0,0,0,.06); padding:1rem 1.1rem;
+    transition: transform .15s ease, box-shadow .15s ease;
+    position: relative; overflow:hidden;
+  }
+  .kpi-card:hover{ transform: translateY(-2px); box-shadow:0 18px 34px rgba(0,0,0,.10); }
+  .kpi-icon{
+    width:46px; height:46px; display:flex; align-items:center; justify-content:center;
+    border-radius:12px; background: rgba(46,125,50,.12); color:#1f6f26; font-size:20px;
+  }
+  .kpi-title{ margin: .25rem 0 0; font-weight:700; color:#111; }
+  .kpi-value{ font-size:1.8rem; font-weight:800; color:var(--ef-primary); line-height:1; }
+  .kpi-link{ position:absolute; inset:0; }
+  .divider{
+    height:3px; background:linear-gradient(90deg, var(--ef-primary), transparent);
+    border:0; opacity:.25; margin:.5rem 0 .25rem;
+  }
+
+  /* White sections */
+  .card-soft{
+    background:#fff; border:1px solid var(--ef-border); border-radius:1rem;
+    box-shadow:0 10px 28px rgba(0,0,0,.06);
+  }
+  .card-soft .card-head{
+    background: linear-gradient(90deg, var(--ef-primary), var(--ef-primary-2));
+    color:#fff; padding:.8rem 1rem; display:flex; align-items:center; gap:.6rem;
+    border-top-left-radius:1rem; border-top-right-radius:1rem;
+  }
+  .card-soft .card-body{ padding:1rem; }
+
+  .btn-ef{ background: var(--ef-primary); border: none; }
+  .btn-ef:hover{ background: var(--ef-primary-2) !important; color:#fff !important; }
+
+  .quick .btn{
+    border:1px solid var(--ef-border);
+    background:#fff;
+  }
+  .quick .btn:hover{
+    border-color: var(--ef-primary);
+    color: var(--ef-primary);
+    box-shadow: 0 8px 20px rgba(0,0,0,.06);
+  }
+
+  /* Small helpers */
+  .muted{ color:#6b7280; }
+</style>
+
+<div class="page-wrap">
+  <!-- KPI Row -->
+  <div class="row g-3">
+    <div class="col-12 col-sm-6 col-lg-3">
+      <a href="{% url 'view_user' %}" class="text-decoration-none">
+        <div class="kpi-card">
+          <div class="d-flex align-items-center gap-3">
+            <div class="kpi-icon"><i class="fa-solid fa-users"></i></div>
+            <div>
+              <div class="kpi-value">{{ total_customer }}</div>
+              <div class="kpi-title">Total Users</div>
+            </div>
+          </div>
+          <hr class="divider">
+          <div class="muted small"><i class="fa-solid fa-arrow-up-right-from-square me-1"></i>Manage Users</div>
+          <span class="kpi-link"></span>
+        </div>
+      </a>
+    </div>
+
+    <div class="col-12 col-sm-6 col-lg-3">
+      <a href="{% url 'view_farmer' %}" class="text-decoration-none">
+        <div class="kpi-card">
+          <div class="d-flex align-items-center gap-3">
+            <div class="kpi-icon"><i class="fa-solid fa-tractor"></i></div>
+            <div>
+              <div class="kpi-value">{{ seller }}</div>
+              <div class="kpi-title">Total Farmers</div>
+            </div>
+          </div>
+          <hr class="divider">
+          <div class="muted small"><i class="fa-solid fa-arrow-up-right-from-square me-1"></i>View Farmer Profiles</div>
+          <span class="kpi-link"></span>
+        </div>
+      </a>
+    </div>
+
+    <div class="col-12 col-sm-6 col-lg-3">
+      <a href="{% url 'admin_viewBooking' %}" class="text-decoration-none">
+        <div class="kpi-card">
+          <div class="d-flex align-items-center gap-3">
+            <div class="kpi-icon"><i class="fa-solid fa-clipboard-list"></i></div>
+            <div>
+              <div class="kpi-value">{{ total_book }}</div>
+              <div class="kpi-title">Total Bookings</div>
+            </div>
+          </div>
+          <hr class="divider">
+          <div class="muted small"><i class="fa-solid fa-arrow-up-right-from-square me-1"></i>Manage Bookings</div>
+          <span class="kpi-link"></span>
+        </div>
+      </a>
+    </div>
+
+    <div class="col-12 col-sm-6 col-lg-3">
+      <a href="{% url 'admin_view_product' %}" class="text-decoration-none">
+        <div class="kpi-card">
+          <div class="d-flex align-items-center gap-3">
+            <div class="kpi-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+            <div>
+              <div class="kpi-value">{{ total_pro }}</div>
+              <div class="kpi-title">Total Products</div>
+            </div>
+          </div>
+          <hr class="divider">
+          <div class="muted small"><i class="fa-solid fa-arrow-up-right-from-square me-1"></i>View Catalog</div>
+          <span class="kpi-link"></span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- White content sections -->
+  <div class="row g-3 mt-3">
+    <!-- Quick Actions -->
+    <div class="col-12 col-lg-6">
+      <div class="card-soft h-100">
+        <div class="card-head">
+          <i class="fa-solid fa-bolt"></i>
+          <h5 class="m-0">Quick Actions</h5>
+        </div>
+        <div class="card-body">
+          <div class="row g-2 quick">
+            <div class="col-6">
+              <a href="{% url 'add_categary' %}" class="btn w-100">
+                <i class="fa-solid fa-folder-plus me-1"></i> Add Category
+              </a>
+            </div>
+            <div class="col-6">
+              <a href="{% url 'add_product' %}" class="btn w-100">
+                <i class="fa-solid fa-circle-plus me-1"></i> Add Product
+              </a>
+            </div>
+            <div class="col-6">
+              <a href="{% url 'view_feedback' %}" class="btn w-100">
+                <i class="fa-regular fa-message me-1"></i> View Feedback
+              </a>
+            </div>
+            <div class="col-6">
+              <a href="{% url 'admin_viewBooking' %}" class="btn w-100">
+                <i class="fa-solid fa-clipboard-check me-1"></i> Update Booking Status
+              </a>
+            </div>
+          </div>
+          <hr class="my-3">
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="muted small">E Farming Portal</span>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Helpful Info -->
+    <div class="col-12 col-lg-6">
+      <div class="card-soft h-100">
+        <div class="card-head">
+          <i class="fa-solid fa-circle-info"></i>
+          <h5 class="m-0">Helpful Info</h5>
+        </div>
+        <div class="card-body">
+          <ul class="mb-0">
+            <li class="mb-2"><strong>Approvals:</strong> Use <em>View Farmer</em> to toggle seller status if needed.</li>
+            <li class="mb-2"><strong>Inventory:</strong> Keep product images clear (≥ 600×600), concise descriptions, and accurate pricing.</li>
+            <li class="mb-2"><strong>Security:</strong> Change admin password regularly and review feedback weekly.</li>
+            <li class="mb-0"><strong>Exports:</strong> Tables support copy/CSV/print via DataTables (if enabled in base).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  
+</div>
+
+{% endblock %}
